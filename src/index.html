@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeBook — Книга рецептов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>RecipeBook</h1>
+        <p>Твоя личная книга кулинарных рецептов</p>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Найти рецепт или ингредиент..."
+            >
+            <select id="categoryFilter">
+                <option value="all">Все категории</option>
+                <option value="Завтраки">Завтраки</option>
+                <option value="Обеды">Обеды</option>
+                <option value="Ужины">Ужины</option>
+                <option value="Десерты">Десерты</option>
+            </select>
+        </section>
+
+        <section>
+            <h2>Каталог рецептов</h2>
+            <div id="recipesContainer" class="recipes-container"></div>
+        </section>
+
+        <section>
+            <h2>Избранное</h2>
+            <div id="favoritesContainer" class="recipes-container"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>RecipeBook © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
