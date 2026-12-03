@@ -59,6 +59,17 @@ function renderRecipes(list, container, showFavoriteButton = true) {
         const title = document.createElement("h3");
         title.textContent = recipe.title;
 
+title.style.cursor = "pointer";
+
+title.addEventListener("click", () => {
+    alert(
+        recipe.title + "\n\nИнгредиенты:\n" +
+        recipe.ingredients.join(", ") +
+        "\n\nПриготовление:\n" +
+        recipe.instructions
+    );
+});
+
         const category = document.createElement("p");
         category.textContent = "Категория: " + recipe.category;
 
