@@ -94,6 +94,25 @@ function updateDisplay() {
     );
 }
 
+function isValidRecipeCatalog(data) {
+    if (!Array.isArray(data)) {
+        return false;
+    }
+
+    const validRecipes = data.every(recipe =>
+        recipe !== null &&
+        typeof recipe === "object" &&
+        Number.isInteger(recipe.id) &&
+        typeof recipe.title === "string" &&
+        typeof recipe.category === "string" &&
+        Array.isArray(recipe.ingredients) &&
+        recipe.ingredients.every(ingredient => typeof ingredient === "string") &&
+        typeof recipe.instructions === "string"
+    );
+
+    return validRecipes && new Set(data.map(recipe => recipe.id)).size === data.length;
+}
+
 async function loadRecipes() {
     try {
         const response = await fetch("../data/recipes.json");
@@ -102,14 +121,7 @@ async function loadRecipes() {
         }
 
         const data = await response.json();
-        const valid = Array.isArray(data) && data.every(recipe =>
-            Number.isInteger(recipe.id) &&
-            typeof recipe.title === "string" &&
-            typeof recipe.category === "string" &&
-            Array.isArray(recipe.ingredients) &&
-            typeof recipe.instructions === "string"
-        );
-        if (!valid) {
+        if (!isValidRecipeCatalog(data)) {
             throw new Error("Invalid recipe data");
         }
 
@@ -126,4 +138,3 @@ async function loadRecipes() {
 searchInput.addEventListener("input", updateDisplay);
 categoryFilter.addEventListener("change", updateDisplay);
 loadRecipes();
-
