@@ -24,7 +24,9 @@ RecipeBook — веб-приложение для хранения, поиска
 
 ## Wiki проекта
 
-[Открыть Wiki RecipeBook](https://github.com/rigzzz212121/project/wiki)
+- [Открыть Wiki RecipeBook](https://github.com/rigzzz212121/project/wiki)
+- [Бюджет и EVM в Wiki](https://github.com/rigzzz212121/project/wiki/Budget)
+- [Google Sheets: бюджетная модель](https://docs.google.com/spreadsheets/d/118igEUBy2pN2cDqJcf32WCN7nbSOiO8upCNPmdZiSxk/edit) (доступ по ссылке, только чтение; финансовые значения учебные)
 
 ## Запуск
 
