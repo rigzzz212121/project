@@ -22,6 +22,10 @@ RecipeBook — веб-приложение для хранения, поиска
 - Git и GitHub
 - GitHub Pages
 
+## Доска разработки
+
+[GitHub Project — план разработки](https://github.com/users/rigzzz212121/projects/1/views/1) — Kanban-доска с To Do, Ready, In progress, In review, Testing и Done. Проект сейчас приватный, поэтому доска доступна только владельцу и приглашённым участникам.
+
 ## Wiki проекта
 
 - [Открыть Wiki RecipeBook](https://github.com/rigzzz212121/project/wiki)
