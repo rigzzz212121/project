@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+actor "Посетитель" as Visitor
+actor "Владелец репозитория" as Maintainer
+
+cloud "GitHub Pages\n(статические файлы)" as Hosting
+rectangle "Браузер пользователя" {
+  component "HTML-интерфейс\nкаталог, поиск, фильтр" as UI
+  component "JavaScript-логика\nрендеринг и избранное" as Logic
+  database "localStorage\nизбранные ID" as Storage
+  artifact "Массив recipes\nв script.js" as Catalog
+}
+
+Visitor --> UI : просматривает и ищет
+UI --> Logic : ввод / действия
+Logic --> Catalog : читает записи
+Logic --> Storage : сохраняет / читает избранное
+Maintainer --> Hosting : публикует через GitHub Actions
+Hosting --> UI : отдаёт index.html, CSS, JS
+@enduml
