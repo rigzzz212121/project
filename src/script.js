@@ -1,51 +1,25 @@
-
-const recipes = [
-    {
-        id: 1,
-        title: "Омлет",
-        category: "Завтраки",
-        ingredients: ["Яйца", "Молоко", "Соль"],
-        instructions: "Взбей яйца с молоком и солью. Обжарь на сковороде до готовности."
-    },
-    {
-        id: 2,
-        title: "Куриный суп",
-        category: "Обеды",
-        ingredients: ["Курица", "Картофель", "Морковь", "Лук"],
-        instructions: "Отвари курицу, добавь овощи и вари до их мягкости."
-    },
-    {
-        id: 3,
-        title: "Паста с сыром",
-        category: "Ужины",
-        ingredients: ["Макароны", "Сыр", "Сливки"],
-        instructions: "Отвари макароны. Добавь сливки и тёртый сыр, перемешай."
-    },
-    {
-        id: 4,
-        title: "Сырники",
-        category: "Завтраки",
-        ingredients: ["Творог", "Яйцо", "Мука", "Сахар"],
-        instructions: "Смешай ингредиенты, сформируй сырники и обжарь с двух сторон."
-    },
-    {
-        id: 5,
-        title: "Шоколадный кекс",
-        category: "Десерты",
-        ingredients: ["Мука", "Какао", "Яйца", "Сахар"],
-        instructions: "Смешай ингредиенты и выпекай в духовке до готовности."
-    }
-];
-
-let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+let recipes = [];
+let favorites = [];
 
 const recipesContainer = document.getElementById("recipesContainer");
 const favoritesContainer = document.getElementById("favoritesContainer");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
+const catalogStatus = document.getElementById("catalogStatus");
+
+function readFavorites() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("favorites") || "[]");
+        return Array.isArray(saved) ? saved : [];
+    } catch {
+        return [];
+    }
+}
+
+favorites = readFavorites();
 
 function renderRecipes(list, container, showFavoriteButton = true) {
-    container.innerHTML = "";
+    container.replaceChildren();
 
     if (list.length === 0) {
         container.textContent = "Рецепты не найдены.";
@@ -53,22 +27,11 @@ function renderRecipes(list, container, showFavoriteButton = true) {
     }
 
     list.forEach(recipe => {
-        const card = document.createElement("div");
+        const card = document.createElement("article");
         card.className = "recipe-card";
 
         const title = document.createElement("h3");
         title.textContent = recipe.title;
-
-title.style.cursor = "pointer";
-
-title.addEventListener("click", () => {
-    alert(
-        recipe.title + "\n\nИнгредиенты:\n" +
-        recipe.ingredients.join(", ") +
-        "\n\nПриготовление:\n" +
-        recipe.instructions
-    );
-});
 
         const category = document.createElement("p");
         category.textContent = "Категория: " + recipe.category;
@@ -83,12 +46,10 @@ title.addEventListener("click", () => {
 
         if (showFavoriteButton) {
             const button = document.createElement("button");
+            button.type = "button";
             const isFavorite = favorites.includes(recipe.id);
-
-            button.textContent = isFavorite
-                ? "Убрать из избранного"
-                : "В избранное";
-
+            button.textContent = isFavorite ? "Убрать из избранного" : "В избранное";
+            button.setAttribute("aria-pressed", String(isFavorite));
             button.addEventListener("click", () => toggleFavorite(recipe.id));
             card.append(button);
         }
@@ -98,44 +59,71 @@ title.addEventListener("click", () => {
 }
 
 function toggleFavorite(id) {
-    if (favorites.includes(id)) {
-        favorites = favorites.filter(item => item !== id);
-    } else {
-        favorites.push(id);
-    }
+    favorites = favorites.includes(id)
+        ? favorites.filter(item => item !== id)
+        : [...favorites, id];
 
-    localStorage.setItem("favorites", JSON.stringify(favorites));
+    try {
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+    } catch {
+        catalogStatus.textContent = "Не удалось сохранить избранное в этом браузере.";
+    }
     updateDisplay();
 }
 
 function updateDisplay() {
-    const searchText = searchInput.value.toLowerCase();
+    const searchText = searchInput.value.trim().toLocaleLowerCase("ru");
     const selectedCategory = categoryFilter.value;
 
     const filteredRecipes = recipes.filter(recipe => {
         const matchesSearch =
-            recipe.title.toLowerCase().includes(searchText) ||
+            recipe.title.toLocaleLowerCase("ru").includes(searchText) ||
             recipe.ingredients.some(ingredient =>
-                ingredient.toLowerCase().includes(searchText)
+                ingredient.toLocaleLowerCase("ru").includes(searchText)
             );
-
         const matchesCategory =
-            selectedCategory === "all" ||
-            recipe.category === selectedCategory;
-
+            selectedCategory === "all" || recipe.category === selectedCategory;
         return matchesSearch && matchesCategory;
     });
 
     renderRecipes(filteredRecipes, recipesContainer);
-
-    const favoriteRecipes = recipes.filter(recipe =>
-        favorites.includes(recipe.id)
+    renderRecipes(
+        recipes.filter(recipe => favorites.includes(recipe.id)),
+        favoritesContainer,
+        false
     );
+}
 
-    renderRecipes(favoriteRecipes, favoritesContainer, false);
+async function loadRecipes() {
+    try {
+        const response = await fetch("../data/recipes.json");
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+        const valid = Array.isArray(data) && data.every(recipe =>
+            Number.isInteger(recipe.id) &&
+            typeof recipe.title === "string" &&
+            typeof recipe.category === "string" &&
+            Array.isArray(recipe.ingredients) &&
+            typeof recipe.instructions === "string"
+        );
+        if (!valid) {
+            throw new Error("Invalid recipe data");
+        }
+
+        recipes = data;
+        catalogStatus.textContent = "Загружено рецептов: " + recipes.length;
+        updateDisplay();
+    } catch {
+        catalogStatus.textContent = "Не удалось загрузить каталог. Обновите страницу позже.";
+        recipesContainer.textContent = "Каталог временно недоступен.";
+        favoritesContainer.replaceChildren();
+    }
 }
 
 searchInput.addEventListener("input", updateDisplay);
 categoryFilter.addEventListener("change", updateDisplay);
+loadRecipes();
 
-updateDisplay();
