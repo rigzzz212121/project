@@ -34,14 +34,16 @@ RecipeBook — веб-приложение для хранения, поиска
 - [Бюджет и EVM в Wiki](https://github.com/rigzzz212121/project/wiki/Budget)
 - [Google Sheets: бюджетная модель](https://docs.google.com/spreadsheets/d/118igEUBy2pN2cDqJcf32WCN7nbSOiO8upCNPmdZiSxk/edit) (доступ по ссылке, только чтение; финансовые значения учебные)
 
+## Защита проекта
+
+- [Страница Defense](docs/Defense.md)
+- [PDF-презентация](docs/slides.pdf)
+- [Речь на 5 минут и ответы на вопросы](docs/defense-notes.md)
+
 ## Запуск
 
-Открой файл `index.html` в браузере.
+В корне репозитория запустите `python -m http.server 8000` и откройте `http://localhost:8000/src/`.
 
 ## Автор
 
 Нигматзянов Кирилл
-
-## Проверка синхронизации
-
-Изменение добавлено на GitHub для проверки команды `git pull`.
