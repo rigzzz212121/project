@@ -7,6 +7,9 @@ RecipeBook помогает собрать рецепты в одном мест
 - [Быстрый старт](quick-start.md)
 - [Возможности](user-guide.md)
 - [Частые вопросы](faq.md)
+- [Защита проекта — страница Defense](Defense.md)
+- [Презентация PDF](slides.pdf)
+- [Речь на 5 минут и вопросы](defense-notes.md)
 
 ## Для кого
 
