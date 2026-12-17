@@ -28,10 +28,7 @@ RecipeBook — веб-приложение для хранения, поиска
 
 ## Wiki проекта
 
-- [Открыть Wiki RecipeBook](https://github.com/rigzzz212121/project/wiki)
-- [Команда и RACI](https://github.com/rigzzz212121/project/wiki/Team)
-- [Процесс разработки и Definition of Done](https://github.com/rigzzz212121/project/wiki/Development)
-- [Бюджет и EVM в Wiki](https://github.com/rigzzz212121/project/wiki/Budget)
+[Открыть Wiki RecipeBook](https://github.com/rigzzz212121/project/wiki). Wiki-репозиторий ещё не инициализирован: требуется создать страницы Home и Defense в самом разделе Wiki. Черновик страницы Defense и материалы к выступлению подготовлены в `docs/Defense.md` и `docs/defense-notes.md`.
 
 ## Защита проекта
 
