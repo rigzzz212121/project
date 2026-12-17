@@ -27,7 +27,7 @@ python -m http.server 8000
 ## Как работали и артефакты курса
 
 - [Материалы лабораторных работ](../coursework/README.md)
-- [Процесс разработки и предлагаемое распределение RACI](https://github.com/rigzzz212121/project/wiki/Development) (роли в файле лабораторной 3 обозначены как рабочее предложение)
+- [Процесс разработки и предлагаемое распределение RACI](../coursework/lab03-process.md) (роли обозначены как рабочее предложение)
 - [Требования, 10 use cases, HLD и WBS](../coursework/lab04-decomposition.md)
 - [PERT-оценка и расписание](../coursework/lab05-estimation.md)
 - [Бюджет и учебная EVM-модель](../coursework/lab06-budget.md)
